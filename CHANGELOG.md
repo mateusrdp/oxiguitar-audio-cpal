@@ -6,7 +6,7 @@ All notable changes to this repository are documented here. The format follows [
 
 ### Changed
 
-- **The SDK is at plugin interface 2.0** (mateusrdp/oxiguitar#346), by the commit of mateusrdp/oxiguitar#350 until the release that tags it; the output plugins that use this crate move with it, and need OxiGuitar 0.24 or later.
+- **The SDK is at plugin interface 2.0** (mateusrdp/oxiguitar#346), at OxiGuitar v0.24.0; the output plugins that use this crate move with it, and need OxiGuitar 0.24 or later.
 
 ## [0.2.1] - 2026-11-25
 
