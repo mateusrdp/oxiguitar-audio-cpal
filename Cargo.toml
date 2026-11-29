@@ -3,7 +3,7 @@ name = "oxiguitar-audio-cpal"
 description = "The code OxiGuitar's audio-device plugins share: a stream on one of cpal's hosts, calling the core from the device's callback."
 # Released with the Release button of oxiguitar-packages; 0.0.0 until the
 # first release, which gives the version in full (0.1.0).
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 # Rust from rustup, raised only when something needs it (CONTRIBUTING.md).
 rust-version = "1.99"
@@ -17,7 +17,7 @@ publish = false
 # The SDK, at the same tag as the four plugins that use this crate: its
 # `Service` and `Host` must be their types. Move it and the plugins' tags
 # together.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "c4ad46ab5e82e9b9dc68240e9508b6faeea29699" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
 # Each plugin adds the features of its own host (the PipeWire plugin's
 # `pipewire`) on its own cpal dependency; on Linux cpal always builds its
 # ALSA host too (Mateus, 25 Oct 2026: accepted).

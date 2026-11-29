@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-29
+
+### Changed
+
+- The SDK is at its tag, `v0.25.0` (plugin interface 3.0), where 0.4.0 named the commit of mateusrdp/oxiguitar#358. The output plugins name the SDK by that tag too, and a plugin and this crate must name it the same way.
+
 ## [0.4.0] - 2026-11-29
 
 ### Changed
