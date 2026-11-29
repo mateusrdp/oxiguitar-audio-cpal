@@ -11,8 +11,8 @@ In plain words: OxiGuitar works out the sound, and an output plugin hands it to 
 
 ```toml
 [dependencies]
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.24.0" }
-oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v0.1.0" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v0.4.0" }
 cpal = { version = "0.18.2", default-features = false }
 ```
 

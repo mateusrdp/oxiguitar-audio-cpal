@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- **The SDK is at plugin interface 3.0** (mateusrdp/oxiguitar#358), at its commit until OxiGuitar 0.25.0 tags it: one version of every message, nothing kept for older plugins. Nothing changes in this crate's code; the output plugins that use it move with it and need OxiGuitar 0.25 or later.
+
 ## [0.3.0] - 2026-11-29
 
 ### Changed
