@@ -477,7 +477,7 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-audio-cpal"
-version = "0.4.1"
+version = "0.4.2"
 dependencies = [
  "cpal",
  "oxiguitar-plugin",
@@ -485,8 +485,8 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-plugin"
-version = "3.0.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.25.0#653b26055607286ccf4556fc081cb230187c85d2"
+version = "3.3.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
 dependencies = [
  "oxiguitar-plugin-api",
  "serde_json",
@@ -494,8 +494,8 @@ dependencies = [
 
 [[package]]
 name = "oxiguitar-plugin-api"
-version = "3.0.0"
-source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.25.0#653b26055607286ccf4556fc081cb230187c85d2"
+version = "3.3.0"
+source = "git+https://github.com/mateusrdp/oxiguitar?tag=v0.29.0#16cd3df78b95c70b3ab8830c0e166269c93672ef"
 dependencies = [
  "miniz_oxide",
  "postcard",
