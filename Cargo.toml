@@ -17,7 +17,9 @@ publish = false
 # The SDK, at the same tag as the four plugins that use this crate: its
 # `Service` and `Host` must be their types. Move it and the plugins' tags
 # together.
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.25.0" }
+# At the commit of mateusrdp/oxiguitar#405 (interface 3.3) until its
+# release, v0.29.0, as the four plugins are.
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", rev = "ff9d032ad3c8feba775886045bb52ebd3fa8f3ed" }
 # Each plugin adds the features of its own host (the PipeWire plugin's
 # `pipewire`) on its own cpal dependency; on Linux cpal always builds its
 # ALSA host too (Mateus, 25 Oct 2026: accepted).

@@ -4,6 +4,10 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- The SDK is at the commit of mateusrdp/oxiguitar#405 (plugin interface 3.3), so the output plugins built on this crate can name their manual in their manifests (mateusrdp/oxiguitar-ai#29). Once OxiGuitar 0.29.0 is released, it moves to the tag `v0.29.0`, as the output plugins do. Nothing else changes.
+
 ## [0.4.1] - 2026-11-29
 
 ### Changed
