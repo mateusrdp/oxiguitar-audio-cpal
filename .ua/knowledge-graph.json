@@ -3,18 +3,18 @@
   "project": {
     "name": "oxiguitar-audio-cpal",
     "languages": [
-      "rust",
-      "yaml",
+      "json",
       "markdown",
-      "toml",
-      "shell",
       "python",
-      "json"
+      "rust",
+      "shell",
+      "toml",
+      "yaml"
     ],
     "frameworks": [],
     "description": "The shared audio output layer for OxiGuitar's four audio plugins (PipeWire, ALSA, WASAPI, Core Audio): the audio-device service on one of cpal's hosts — one thread for the streams that sleeps until asked, a callback that hands the core its buffer with the delay cpal reports and waits for nothing, 48 kHz and f32 samples where the device takes them, clamped and scaled integers otherwise. A library, not a plugin: the plugins depend on it by git tag.",
-    "analyzedAt": "2026-12-11T17:17:46.000Z",
-    "gitCommitHash": "25da8a98169efeb95d1a442197934364194779cd"
+    "analyzedAt": "2026-12-14T13:03:36.545Z",
+    "gitCommitHash": "51864a4e8798ffa8f7d10a0c318d520b659bc818"
   },
   "nodes": [
     {
@@ -97,18 +97,6 @@
         "config",
         "rustfmt",
         "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "document:CHANGELOG.md",
-      "type": "document",
-      "name": "CHANGELOG.md",
-      "filePath": "CHANGELOG.md",
-      "summary": "The repository's history, Keep a Changelog format, versions by Semantic Versioning. [Unreleased]: serde_json 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650 (a JSON value from untrusted input could overflow the stack; a RawValue read from a map skipped validation). 0.4.2 (2026-12-06): the SDK is at its tag v0.29.0 (plugin interface 3.3), so the output plugins built on this crate can name their manual in their manifests, and a plugin and this crate must name the SDK the same way. Earlier entries track the SDK moving from plugin interface 2.0 through 3.0 to its tag, and the crate living in OxiGuitar's repository until 0.21.6.",
-      "tags": [
-        "documentation",
-        "changelog"
       ],
       "complexity": "simple"
     },
@@ -937,6 +925,18 @@
         "documentation"
       ],
       "complexity": "complex"
+    },
+    {
+      "id": "document:CHANGELOG.md",
+      "type": "document",
+      "name": "CHANGELOG.md",
+      "filePath": "CHANGELOG.md",
+      "summary": "The repository's history, Keep a Changelog format, versions by Semantic Versioning. [Unreleased]: serde_json 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650 (a JSON value from untrusted input could overflow the stack; a RawValue read from a map skipped validation), and serde 1.0.230 because serde 1.0.229 (with serde_core and serde_derive) was yanked from crates.io. 0.4.2 (2026-12-06): the SDK is at its tag v0.29.0 (plugin interface 3.3), so the output plugins built on this crate can name their manual in their manifests, and a plugin and this crate must name the SDK the same way. Earlier entries track the SDK moving from plugin interface 2.0 through 3.0 to its tag, and the crate living in OxiGuitar's repository until 0.21.6.",
+      "tags": [
+        "documentation",
+        "changelog"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -994,21 +994,21 @@
       "target": "config:Cargo.toml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "document:README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CLAUDE.md",
       "target": "pipeline:.github/workflows/ci.yml",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:CONTRIBUTING.md",
@@ -1036,56 +1036,56 @@
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/README.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/credits.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/how-it-works.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/SUMMARY.md",
       "target": "document:docs/manual/src/use-cases.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/features.md",
@@ -1106,14 +1106,14 @@
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
       "target": "document:docs/manual/src/testing.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/how-it-works.md",
@@ -1127,7 +1127,7 @@
       "target": "document:docs/manual/src/features.md",
       "type": "references",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "document:docs/manual/src/testing.md",
@@ -1151,207 +1151,200 @@
       "weight": 0.6
     },
     {
-      "source": "document:.github/pull_request_template.md",
-      "target": "document:CHANGELOG.md",
-      "type": "references",
-      "direction": "forward",
-      "weight": 1.0
-    },
-    {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:rotate_mirrors",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/apt-install.sh",
       "target": "function:scripts/apt-install.sh:watched_apt",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Cargo",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "class:scripts/test-all.py:Out",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:build_plugin_files",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cache_dir",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:cargo_with_progress",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:check_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:corpus_through_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:describe_corpus",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:env_info",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:fetch_readers",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:info_text",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:latest_core_tag",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:main",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:pack_plugin",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:parse_features",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:plugin_names",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:prepare_core",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_capture",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_contract",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_setup",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:run_stage",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:stream",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:tail",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:this_os",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:scripts/test-all.py",
       "target": "function:scripts/test-all.py:write_summary",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "class:src/lib.rs:CpalDevice",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -1365,21 +1358,21 @@
       "target": "function:src/lib.rs:call",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:keep_streams",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:new",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
@@ -1393,28 +1386,35 @@
       "target": "function:src/lib.rs:open_stream",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:probe",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:to_i16",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
     },
     {
       "source": "file:src/lib.rs",
       "target": "function:src/lib.rs:to_i32",
       "type": "contains",
       "direction": "forward",
-      "weight": 1.0
+      "weight": 1
+    },
+    {
+      "source": "document:.github/pull_request_template.md",
+      "target": "document:CHANGELOG.md",
+      "type": "references",
+      "direction": "forward",
+      "weight": 1
     }
   ],
   "layers": [
