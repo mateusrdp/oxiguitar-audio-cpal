@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Mateus Rocha de Paula and the OxiGuitar contributors
 
-//! The `audio-device` service (plugin interface 1.3) on one of cpal's
+//! The `audio-device` service on one of cpal's
 //! hosts: what OxiGuitar's four audio-device plugins (PipeWire, ALSA,
 //! WASAPI, CoreAudio) share. Each plugin names its host and adds nothing
 //! else.
@@ -21,9 +21,9 @@
 //! - This crate lived in OxiGuitar's repository until the core's v0.21.6 and
 //!   moved here because no core crate used it: being in the core's
 //!   workspace made every core build compile cpal and need ALSA's headers.
-//!   It depends on the SDK at the same tag as the four plugins (v0.11.0),
-//!   because its `Service` and `Host` must be the very types theirs are:
-//!   move the tag here and in the four plugins together.
+//!   It depends on the SDK at the same tag as the four plugins, because
+//!   its `Service` and `Host` must be the very types theirs are: move the
+//!   tag here and in the four plugins together.
 //! - cpal is used as released, with `default-features = false`; each plugin
 //!   turns on its own host's feature (`pipewire`) on its own `cpal`
 //!   dependency and cargo unifies the two. Upstream (cpal 0.18): on Linux
@@ -37,12 +37,12 @@
 //!   its own on the output side, so f32 samples are clamped and scaled here
 //!   (`to_i16`, `to_i32`). On update: if cpal converts for us, these and
 //!   `CONVERT` can go.
+//! - Formats other than f32, i16 and i32 (u8, i8, i64, f64, u16, ...) are
+//!   refused: no device we have seen offers only those.
 //!
 //! Notes marked `Upstream (CRATE VERSION)` follow OxiGuitar's convention
 //! (its CONTRIBUTING.md, "Comments in the code"): what a library does or
 //! lacks, what we do about it, and what to check when it moves.
-//! - Formats other than f32, i16 and i32 (u8, i8, i64, f64, u16, ...) are
-//!   refused: no device we have seen offers only those.
 
 use std::sync::Mutex;
 use std::sync::mpsc::{Receiver, Sender, channel};
@@ -51,6 +51,7 @@ use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{HostId, SampleFormat, StreamConfig};
 use oxiguitar_plugin::api::audio_device::{CLOSE, DEVICES, OPEN, Open, Opened};
 use oxiguitar_plugin::api::{decode, encode};
+use oxiguitar_plugin::glue::AudioOut;
 use oxiguitar_plugin::{Availability, Error, ErrorKind, Host, Level, Service};
 
 /// The most frames a callback converts at once from f32 (for devices that
@@ -216,6 +217,42 @@ fn to_i32(v: f32) -> i32 {
     (f64::from(v.clamp(-1.0, 1.0)) * f64::from(i32::MAX)) as i32
 }
 
+/// How long until the callback's first frame is heard, in nanoseconds.
+fn delay(info: &cpal::OutputCallbackInfo) -> u64 {
+    let ts = info.timestamp();
+    u64::try_from(ts.playback.duration_since(ts.callback).as_nanos()).unwrap_or(u64::MAX)
+}
+
+/// A stream for a device that takes integer samples: the core renders f32
+/// frames into a buffer made here, once, and `convert` turns each into the
+/// device's format, in pieces of at most `CONVERT` frames.
+fn converting<T: cpal::SizedSample + Send + 'static>(
+    device: &cpal::Device,
+    config: StreamConfig,
+    out: AudioOut,
+    stream_no: u64,
+    convert: fn(f32) -> T,
+    on_error: impl FnMut(cpal::Error) + Send + 'static,
+) -> Result<cpal::Stream, cpal::Error> {
+    let channels = usize::from(config.channels);
+    let mut scratch = vec![0.0f32; CONVERT * channels];
+    device.build_output_stream(
+        config,
+        move |data: &mut [T], info: &cpal::OutputCallbackInfo| {
+            let d = delay(info);
+            for chunk in data.chunks_mut(CONVERT * channels) {
+                let s = &mut scratch[..chunk.len()];
+                out.render(stream_no, s, channels, d);
+                for (o, v) in chunk.iter_mut().zip(s.iter()) {
+                    *o = convert(*v);
+                }
+            }
+        },
+        on_error,
+        None,
+    )
+}
+
 fn failed(what: &str, e: impl std::fmt::Display) -> Error {
     Error::new(ErrorKind::Failed, format!("{what} ({e})"))
 }
@@ -274,10 +311,6 @@ fn open_stream(
     let on_error = move |e: cpal::Error| {
         errors.notify(Level::Error, format!("{name}: the sound stopped ({e})."));
     };
-    let delay = |info: &cpal::OutputCallbackInfo| {
-        let ts = info.timestamp();
-        u64::try_from(ts.playback.duration_since(ts.callback).as_nanos()).unwrap_or(u64::MAX)
-    };
     let stream = match format {
         SampleFormat::F32 => device.build_output_stream(
             config,
@@ -287,42 +320,8 @@ fn open_stream(
             on_error,
             None,
         ),
-        SampleFormat::I16 => {
-            let mut scratch = vec![0.0f32; CONVERT * channels];
-            device.build_output_stream(
-                config,
-                move |data: &mut [i16], info: &cpal::OutputCallbackInfo| {
-                    let d = delay(info);
-                    for chunk in data.chunks_mut(CONVERT * channels) {
-                        let s = &mut scratch[..chunk.len()];
-                        out.render(stream_no, s, channels, d);
-                        for (o, v) in chunk.iter_mut().zip(s.iter()) {
-                            *o = to_i16(*v);
-                        }
-                    }
-                },
-                on_error,
-                None,
-            )
-        }
-        SampleFormat::I32 => {
-            let mut scratch = vec![0.0f32; CONVERT * channels];
-            device.build_output_stream(
-                config,
-                move |data: &mut [i32], info: &cpal::OutputCallbackInfo| {
-                    let d = delay(info);
-                    for chunk in data.chunks_mut(CONVERT * channels) {
-                        let s = &mut scratch[..chunk.len()];
-                        out.render(stream_no, s, channels, d);
-                        for (o, v) in chunk.iter_mut().zip(s.iter()) {
-                            *o = to_i32(*v);
-                        }
-                    }
-                },
-                on_error,
-                None,
-            )
-        }
+        SampleFormat::I16 => converting(&device, config, out, stream_no, to_i16, on_error),
+        SampleFormat::I32 => converting(&device, config, out, stream_no, to_i32, on_error),
         other => {
             return Err(Error::new(
                 ErrorKind::Unsupported,
