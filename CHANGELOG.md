@@ -4,6 +4,8 @@ All notable changes to this repository are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-20
+
 ### Changed
 
 - **OxiGuitar's SDK v0.29.3** (from v0.29.0). The four audio output plugins move to it with this layer's next tag. Cargo.lock holds jni, cpal's on Android, at 0.22.4 so windows-link keeps one copy.
