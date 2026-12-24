@@ -6,8 +6,8 @@ An output plugin built on this layer is a few lines: the plugin offers one `audi
 
    ```toml
    [dependencies]
-   oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
-   oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v0.4.3" }
+   oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
+   oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v1.0.0" }
    # Turn on your host's cpal feature here, if it has one ("pipewire").
    cpal = { version = "0.18.2", default-features = false }
    ```

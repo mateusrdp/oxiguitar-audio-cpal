@@ -20,7 +20,7 @@ The strategy is one plugin for each system's own sound API, so each can be insta
 ## Left out on purpose
 
 - **A sound library of our own.** cpal already speaks every system's sound API, so this layer stays small.
-- **Living in OxiGuitar's repository.** It did until OxiGuitar 0.21.6, but the core itself never used it: being in the core's workspace only made every core build compile cpal and need ALSA's headers.
+- **Living in OxiGuitar's repository.** It did at first, but the core itself never used it: being in the core's workspace only made every core build compile cpal and need ALSA's headers.
 - **Recording.** The outputs only play. OxiGuitar has no audio input.
 
 ## Where you can help

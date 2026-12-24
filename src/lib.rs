@@ -18,7 +18,7 @@
 //!
 //! Decisions and findings, for whoever changes this next:
 //!
-//! - This crate lived in OxiGuitar's repository until the core's v0.21.6 and
+//! - This crate lived in OxiGuitar's repository at first and
 //!   moved here because no core crate used it: being in the core's
 //!   workspace made every core build compile cpal and need ALSA's headers.
 //!   It depends on the SDK at the same tag as the four plugins, because
