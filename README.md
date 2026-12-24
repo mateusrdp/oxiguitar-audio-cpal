@@ -11,8 +11,8 @@ In plain words: OxiGuitar works out the sound, and an output plugin hands it to 
 
 ```toml
 [dependencies]
-oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v0.29.3" }
-oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v0.4.3" }
+oxiguitar-plugin = { git = "https://github.com/mateusrdp/oxiguitar", tag = "v1.0.0" }
+oxiguitar-audio-cpal = { git = "https://github.com/mateusrdp/oxiguitar-audio-cpal", tag = "v1.0.0" }
 cpal = { version = "0.18.2", default-features = false }
 ```
 
@@ -36,7 +36,7 @@ python3 scripts/test-all.py    # every test, as the manual's Testing page says
 
 ## History
 
-This crate lived in the OxiGuitar repository (`crates/oxiguitar-audio-cpal`) until OxiGuitar 0.21.6; its history is there. It moved because the core itself never used it.
+This crate lived in the OxiGuitar repository (`crates/oxiguitar-audio-cpal`) at first; its history is there. It moved because the core itself never used it.
 
 ## Credits
 
